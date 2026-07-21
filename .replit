@@ -49,3 +49,7 @@ externalPort = 80
 [userenv.shared]
 LINKMANAGER_BASE_URL = "https://linkmanager-three.vercel.app"
 LINKMANAGER_SLUG = "smartwhip-org"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 120000
