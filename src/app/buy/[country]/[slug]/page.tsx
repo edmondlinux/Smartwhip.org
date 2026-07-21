@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Script from 'next/script'
 import Container from '@mui/material/Container'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
@@ -21,6 +22,7 @@ import {
 import { getWikiSummary } from '@/lib/wikipedia'
 import { buildWhatsAppOrderUrl, buildTelegramOrderUrl } from '@/configs/contact.config'
 import { fetchCheckoutLinks } from '@/lib/linkmanager'
+import { SITE_URL } from '@/configs/app.config'
 
 export const dynamicParams = true
 
@@ -87,7 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `SmartWhip UK ${town.name}`,
   ]
 
-  const pageUrl = `https://smartwhip.org/buy/${town.countrySlug}/${slug}`
+  const pageUrl = `${SITE_URL}/buy/${town.countrySlug}/${slug}`
 
   return {
     title,
@@ -195,6 +197,114 @@ function WikiContent({ extract, fullContent }: { extract: string; fullContent?: 
   )
 }
 
+function getTownFAQs(town: TownWithCountry) {
+  return [
+    {
+      q: `Where in ${town.name} do you deliver SmartWhip?`,
+      a: `We deliver SmartWhip 640g N₂O cream chargers across ${town.name} and the surrounding area in ${town.country}. Our couriers cover the town centre and most residential and commercial postcodes. Message us on WhatsApp or Telegram with your postcode to confirm coverage before ordering.`,
+    },
+    {
+      q: `How quickly can I get SmartWhip delivered to ${town.name}?`,
+      a: `Our target delivery time to ${town.name} is under 30 minutes from order confirmation. Actual times depend on traffic and courier availability, but we aim to be as fast as possible. We operate 7 days a week including weekends and bank holidays.`,
+    },
+    {
+      q: `How do I order SmartWhip in ${town.name}?`,
+      a: `Ordering SmartWhip in ${town.name} is simple — tap the WhatsApp or Telegram button on this page. Tell us what you need and your delivery address. We'll confirm availability and pricing within minutes. No account or checkout form required.`,
+    },
+    {
+      q: `Is SmartWhip available for same-day delivery in ${town.name}?`,
+      a: `Yes. All our ${town.name} deliveries are same-day and typically arrive in under 30 minutes. We don't offer scheduled deliveries — just message us when you're ready and we'll dispatch immediately.`,
+    },
+    {
+      q: `What SmartWhip products are available in ${town.name}?`,
+      a: `We supply the authentic SmartWhip 640g N₂O cream charger in ${town.name}. Each canister contains 640 grams of food-grade nitrous oxide — equivalent to approximately 80 standard 8g chargers. We also stock compatible SmartWhip regulators. Contact us for current pricing and bulk rates.`,
+    },
+  ]
+}
+
+function buildTownJsonLd(
+  town: TownWithCountry,
+  pageUrl: string,
+  whatsappUrl: string,
+  telegramUrl: string,
+  faqs: { q: string; a: string }[]
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        '@id': `${pageUrl}/#localbusiness`,
+        name: `SmartWhip UK — ${town.name}`,
+        description: `Fast SmartWhip 640g N₂O cream charger delivery in ${town.name}, ${town.country}. Order via WhatsApp or Telegram for under-30-minute delivery, 7 days a week.`,
+        url: pageUrl,
+        telephone: '',
+        areaServed: [
+          {
+            '@type': 'City',
+            name: town.name,
+            containedInPlace: {
+              '@type': 'Country',
+              name: 'United Kingdom',
+            },
+          },
+        ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'SmartWhip Products',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Product',
+                name: 'SmartWhip 640g N₂O Cream Charger',
+                sku: 'SW-640G',
+              },
+              priceCurrency: 'GBP',
+              availability: 'https://schema.org/InStock',
+              deliveryLeadTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 15,
+                maxValue: 30,
+                unitCode: 'MIN',
+              },
+            },
+          ],
+        },
+        availableChannel: [
+          {
+            '@type': 'ServiceChannel',
+            name: 'WhatsApp',
+            serviceUrl: whatsappUrl,
+          },
+          {
+            '@type': 'ServiceChannel',
+            name: 'Telegram',
+            serviceUrl: telegramUrl,
+          },
+        ],
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        },
+        priceRange: '££',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}/#faqpage`,
+        mainEntity: faqs.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: a,
+          },
+        })),
+      },
+    ],
+  }
+}
+
 export default async function TownPage({ params }: Props) {
   const { country, slug } = await params
 
@@ -217,8 +327,18 @@ export default async function TownPage({ params }: Props) {
     .filter(([k]) => k !== town.countrySlug)
     .map(([k, v]) => ({ slug: k, label: v.label }))
 
+  const pageUrl = `${SITE_URL}/buy/${town.countrySlug}/${slug}`
+  const faqs = getTownFAQs(town)
+  const townJsonLd = buildTownJsonLd(town, pageUrl, whatsappUrl, telegramUrl, faqs)
+
   return (
     <Box sx={{ minHeight: '100vh', pb: 0 }}>
+
+      <Script
+        id={`town-jsonld-${slug}`}
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(townJsonLd) }}
+      />
 
       {/* ── Hero ── */}
       <Box
@@ -348,6 +468,30 @@ export default async function TownPage({ params }: Props) {
                 <Divider sx={{ my: 6 }} />
               </>
             )}
+
+            {/* Delivery coverage */}
+            <Box sx={{ mb: 6 }}>
+              <Typography
+                variant='h3'
+                sx={{ fontWeight: 700, fontSize: { xs: 22, md: 30 }, mb: 2 }}
+              >
+                SmartWhip Delivery Coverage in {town.name}
+              </Typography>
+              <Typography sx={{ fontSize: 15, color: 'text.secondary', lineHeight: 1.85, mb: 3 }}>
+                Our delivery network covers {town.name} town centre, surrounding residential
+                areas, and nearby postcodes across {town.country}. Whether you&apos;re ordering from
+                the city centre, a suburb, or a nearby village, we aim to get your SmartWhip
+                640g canister to you in under 30 minutes from order confirmation.
+              </Typography>
+              <Typography sx={{ fontSize: 15, color: 'text.secondary', lineHeight: 1.85 }}>
+                Not sure if we deliver to your exact address in {town.name}? Simply message us
+                on WhatsApp or Telegram with your postcode and we&apos;ll confirm instantly. We&apos;re
+                expanding our coverage across {town.country} constantly — if we can&apos;t reach you
+                today, we likely can soon.
+              </Typography>
+            </Box>
+
+            <Divider sx={{ my: 6 }} />
 
             {/* Why SmartWhip */}
             <Box sx={{ mb: 6 }}>
@@ -514,6 +658,36 @@ export default async function TownPage({ params }: Props) {
                   </Grid>
                 ))}
               </Grid>
+            </Box>
+
+            <Divider sx={{ my: 6 }} />
+
+            {/* FAQ Section */}
+            <Box sx={{ mb: 6 }}>
+              <Typography
+                variant='h3'
+                sx={{ fontWeight: 700, fontSize: { xs: 22, md: 30 }, mb: 4 }}
+              >
+                Frequently Asked Questions — SmartWhip {town.name}
+              </Typography>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                {faqs.map(({ q, a }, i) => (
+                  <Box
+                    key={i}
+                    sx={{
+                      p: 3,
+                      borderRadius: 3,
+                      backgroundColor: 'background.paper',
+                      boxShadow: 1,
+                      borderLeft: '3px solid',
+                      borderColor: 'primary.main',
+                    }}
+                  >
+                    <Typography sx={{ fontWeight: 700, fontSize: 15, mb: 1 }}>{q}</Typography>
+                    <Typography sx={{ color: 'text.secondary', fontSize: 14, lineHeight: 1.75 }}>{a}</Typography>
+                  </Box>
+                ))}
+              </Box>
             </Box>
 
             {/* CTA block */}

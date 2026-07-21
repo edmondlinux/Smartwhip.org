@@ -31,7 +31,9 @@ const HomeContact = dynamic(() => import('./_components/home-contact'), {
   loading: () => <PageLoader />,
 })
 
-const PAGE_URL = 'https://smartwhip.org'
+import { SITE_URL } from '@/configs/app.config'
+
+const PAGE_URL = SITE_URL
 const SITE_NAME = 'SMARTWHIP UK'
 const TITLE = 'BUY SMARTWHIP | SMART WHIP - SMARTWHIP UK - Fast Delivery'
 const DESCRIPTION =

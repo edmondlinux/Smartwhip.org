@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Script from 'next/script'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -8,6 +9,7 @@ import Button from '@mui/material/Button'
 
 import { posts } from '../posts-data'
 import { fetchCheckoutLinks } from '@/lib/linkmanager'
+import { SITE_URL } from '@/configs/app.config'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -58,93 +60,125 @@ SmartWhip UK supplies all orders with safe-handling instructions. If you have an
 
 **How Fast Is Delivery?**
 
-Our target delivery time is under 30 minutes for most major UK towns and cities. In practice, many orders arrive even faster. We use a network of local delivery partners to ensure speed without compromising reliability.
+Our standard delivery time is under 30 minutes from order confirmation. In many urban areas we achieve delivery in 15–20 minutes. Delivery times may vary depending on your location, traffic conditions, and current order volume.
 
 **Which Areas Do We Cover?**
 
-We deliver SmartWhip 640g canisters across:
-- **England** – All major cities and towns including London, Manchester, Birmingham, Leeds, Liverpool, Sheffield, Bristol, and hundreds more.
-- **Scotland** – Glasgow, Edinburgh, Aberdeen, Dundee, Inverness, and other key areas.
-- **Wales** – Cardiff, Swansea, Newport, Wrexham, and surrounding towns.
-- **Northern Ireland** – Belfast, Derry, Lisburn, Newry, and more.
+We deliver SmartWhip across England, Scotland, Wales and Northern Ireland. Our coverage includes major cities like London, Manchester, Birmingham, Leeds, Liverpool, Bristol, and Newcastle, as well as hundreds of towns and suburban areas.
 
-**How to Order**
+**How to Place Your Order**
 
-Ordering is simple. Message us via WhatsApp or Telegram with your location and the quantity you need. We'll confirm your order and dispatch immediately. Payment is collected on delivery or via bank transfer depending on your preference.
+Simply message us on WhatsApp or Telegram. Tell us your delivery address and what you need. We'll confirm availability, pricing, and estimated delivery time within minutes.
 
-**Tracking Your Order**
+**Payment Methods**
 
-Once your order is dispatched, your driver will be in touch via WhatsApp or Telegram to keep you updated on arrival time.`,
+We accept a range of payment methods. Details are provided when you place your order via WhatsApp or Telegram.
 
-  'smartwhip-vs-standard-chargers': `If you regularly use whipped cream chargers, you've probably wondered whether it's worth switching from standard 8g chargers to the SmartWhip 640g format. Here's a comprehensive comparison.
+**Packaging**
 
-**Standard 8g Chargers**
+All orders are dispatched in plain, discreet packaging. There is no branding on the outside of the delivery that identifies the contents.`,
 
-Standard cream chargers contain just 8 grams of N₂O and are designed for single use. Each one charges a dispenser once. For high-volume users, this means constantly loading new chargers, significant ongoing cost, and a large amount of single-use waste.
+  'smartwhip-vs-standard-chargers': `If you've been using standard 8g cream chargers and are considering switching to the SmartWhip 640g format, here's everything you need to know about the key differences.
 
-**SmartWhip 640g Canisters**
+**Capacity: 640g vs 8g**
 
-The SmartWhip 640g canister contains 640 grams of N₂O — equivalent to 80 standard 8g chargers. With a compatible regulator, you can dispense gas precisely and use the same canister across dozens of sessions.
+The most obvious difference is size. A single SmartWhip 640g canister contains the equivalent of approximately 80 standard 8g chargers. For high-volume users — cafés, restaurants, bars, caterers, and dedicated home bakers — this is a game changer. You spend less time reloading and more time creating.
 
-**Cost Comparison**
+**Cost Efficiency**
 
-On a per-gram basis, the SmartWhip 640g format is considerably more cost-effective than buying individual 8g chargers. For anyone using more than a few chargers a week, the savings add up quickly.
+When you calculate the cost per litre of N₂O, the SmartWhip 640g format is significantly more economical than buying individual 8g chargers in bulk. The savings compound quickly for anyone using cream chargers regularly.
 
-**Environmental Impact**
+**Waste Reduction**
 
-Switching to SmartWhip significantly reduces single-use charger waste. Instead of discarding dozens of small metal capsules, you reuse a single large canister until it's empty, then dispose of it responsibly.
+Standard 8g chargers generate substantial single-use waste — each charge produces one small spent cartridge. With SmartWhip 640g, a single canister lasts the equivalent of 80 uses. This is a meaningful reduction in packaging waste for environmentally conscious users.
 
-**Which Is Right for You?**
+**Equipment Compatibility**
 
-If you use whipped cream chargers regularly — whether for a coffee shop, restaurant, bar, or home kitchen — SmartWhip 640g is the clear choice. The upfront cost is slightly higher, but the value, convenience and environmental benefits far outweigh the alternative.`,
+To use the SmartWhip 640g canister, you need a compatible SmartWhip regulator. This connects to the canister and allows you to charge any standard whipped cream dispenser (iSi, Mosa, and similar brands). If you're currently using 8g chargers with a standard dispenser, you'll need to add the regulator to your setup — it's a one-time purchase that pays for itself quickly.
 
-  'buy-smartwhip-near-me': `Finding where to buy SmartWhip near you in the UK has never been easier. SmartWhip UK delivers to almost every major town and city across England, Scotland, Wales and Northern Ireland.
+**Portability**
 
-**How to Find Your Town**
+Standard 8g chargers are small and easy to transport individually. The SmartWhip 640g canister is larger and best suited for use at a fixed location — a kitchen, bar, or catering setup — rather than being carried in a pocket.
 
-Visit our homepage and use the search bar to find your town or city. Every location has its own dedicated page with ordering information and delivery details.
+**Availability**
+
+SmartWhip UK delivers genuine 640g canisters to most UK postcodes in under 30 minutes via WhatsApp or Telegram. Standard 8g chargers are widely available in shops, but the SmartWhip 640g format is a specialist product best ordered direct.
+
+**Which Should You Choose?**
+
+If you use more than a handful of chargers per week, the SmartWhip 640g format will save you money and reduce waste. For occasional home use, standard 8g chargers may be more convenient. For professional or semi-professional use, SmartWhip 640g is the clear choice.`,
+
+  'buy-smartwhip-near-me': `Looking to buy SmartWhip near you? SmartWhip UK delivers to almost every major town and city across England, Scotland, Wales and Northern Ireland — often in under 30 minutes.
+
+**How Our Delivery Works**
+
+Unlike traditional online retailers, we don't ship by courier overnight. Our delivery model is built for speed: once you place an order via WhatsApp or Telegram, a local courier dispatches immediately. Most customers in covered areas receive their order within 15–30 minutes.
+
+**Finding Your Nearest Delivery Area**
+
+We cover hundreds of locations across the UK. Simply visit the Buy page on our website and browse by country and town. If your town is listed, you can order immediately. If it isn't listed, message us anyway — our coverage is expanding constantly and we may still be able to help.
 
 **Coverage Across the UK**
 
-We currently deliver SmartWhip 640g canisters to over 90 major UK locations, including:
+Our delivery network currently includes:
 
-**England:** London, Manchester, Birmingham, Leeds, Liverpool, Sheffield, Bristol, Newcastle, Nottingham, Leicester, Coventry, Southampton, Brighton, Cambridge, Oxford, York, and many more.
+- **England**: London, Manchester, Birmingham, Leeds, Liverpool, Sheffield, Bristol, Newcastle, Nottingham, Leicester, and many more.
+- **Scotland**: Glasgow, Edinburgh, Aberdeen, Dundee, and surrounding areas.
+- **Wales**: Cardiff, Swansea, Newport, and other major towns.
+- **Northern Ireland**: Belfast, Derry, Lisburn, Newry, and surrounding areas.
 
-**Scotland:** Glasgow, Edinburgh, Aberdeen, Dundee, Inverness, Stirling, Perth, and others.
+**How to Order**
 
-**Wales:** Cardiff, Swansea, Newport, Wrexham, Bridgend, and more.
+1. Find your town on our website or message us directly.
+2. Send your order via WhatsApp or Telegram — no account required.
+3. Confirm your address and payment method.
+4. Receive your SmartWhip 640g canisters in under 30 minutes.
 
-**Northern Ireland:** Belfast, Derry, Lisburn, Newry, Armagh, Ballymena, and others.
+**What We Supply**
 
-**What if My Town Isn't Listed?**
+We stock genuine SmartWhip 640g N₂O cream chargers — the premium professional-grade product trusted by chefs, baristas, and culinary professionals across the UK. We do not supply counterfeit or inferior products.
 
-If your specific town isn't listed, message us anyway via WhatsApp or Telegram. We can often arrange delivery to areas not listed on our site, depending on your location.`,
+If you're searching for SmartWhip near you, the fastest way to find out if we cover your area is to message us directly on WhatsApp or Telegram.`,
 
-  'smartwhip-whatsapp-order': `Ordering SmartWhip via WhatsApp or Telegram is the quickest and simplest way to get your N₂O cream chargers delivered. Here's exactly how it works.
+  'smartwhip-whatsapp-order': `Ordering SmartWhip has never been easier. Simply message us on WhatsApp or Telegram and we'll have your order on its way within minutes. Here's exactly how the process works.
 
-**Step 1: Open the Chat**
+**Step 1: Choose WhatsApp or Telegram**
 
-Click the WhatsApp or Telegram button on any SmartWhip UK page. This will open a pre-filled message with your location already included, so you don't have to type anything.
+Both channels work equally well. WhatsApp is the most popular choice for UK customers, but Telegram is just as fast and equally secure. Both are free to use and don't require you to share any unnecessary personal information.
+
+Find our contact buttons on any town page or on the Order page of our website.
 
 **Step 2: Send Your Message**
 
-You can customise the message if you like — for example, to specify the quantity you need. Then simply hit send.
+When you message us, include:
+- What you'd like to order (e.g. "2x SmartWhip 640g canisters")
+- Your delivery address or postcode
+- Any specific delivery instructions (e.g. buzzer code, leave at door)
 
-**Step 3: We Confirm Your Order**
+You don't need to use any particular format — just tell us what you need in plain English and we'll take it from there.
 
-Our team will respond within minutes to confirm your order, provide pricing, and give you an estimated delivery time.
+**Step 3: Confirm Availability and Pricing**
 
-**Step 4: Delivery**
+We'll respond within minutes to confirm:
+- That we cover your area
+- Current pricing and any available deals
+- Estimated delivery time
 
-Your SmartWhip canister will be with you within 30 minutes in most cases. The driver will contact you when they're nearby.
+**Step 4: Payment**
 
-**Payment**
+Once you've confirmed your order, we'll share payment details. We accept a range of methods — full details provided on request during checkout.
 
-We accept cash on delivery or bank transfer. We'll confirm the payment method when we confirm your order.
+**Step 5: Delivery**
 
-**Why WhatsApp or Telegram?**
+After payment is confirmed, your order is dispatched immediately. Most customers in covered areas receive their SmartWhip within 15–30 minutes.
 
-These channels give us the fastest communication with you. No forms, no accounts, no waiting. Just a direct message and you're done. We're available 7 days a week.`,
+**Tips for Faster Ordering**
+
+- Message us during our busiest hours (evenings and weekends) slightly earlier if you want the fastest response.
+- If you're a returning customer, just say so — we can process repeat orders even faster.
+- Always include your postcode so we can confirm coverage instantly.
+
+Our WhatsApp and Telegram ordering system is available 7 days a week. There's no account to create, no checkout form to fill in, and no waiting around for a shipping confirmation email.`,
 }
 
 export async function generateStaticParams() {
@@ -158,7 +192,46 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} | SmartWhip UK Blog`,
     description: post.excerpt,
-    alternates: { canonical: `https://smartwhip.org/blog/${slug}` },
+    alternates: { canonical: `${SITE_URL}/blog/${slug}` },
+    openGraph: {
+      title: `${post.title} | SmartWhip UK Blog`,
+      description: post.excerpt,
+      url: `${SITE_URL}/blog/${slug}`,
+      siteName: 'SmartWhip UK',
+      locale: 'en_GB',
+      type: 'article',
+    },
+  }
+}
+
+function buildArticleJsonLd(post: (typeof posts)[0], slug: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    url: `${SITE_URL}/blog/${slug}`,
+    datePublished: new Date(post.date).toISOString(),
+    dateModified: new Date(post.date).toISOString(),
+    author: {
+      '@type': 'Organization',
+      name: 'SmartWhip UK',
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'SmartWhip UK',
+      url: SITE_URL,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/blog/${slug}`,
+    },
+    isPartOf: {
+      '@type': 'Blog',
+      name: 'SmartWhip UK Blog',
+      url: `${SITE_URL}/blog`,
+    },
   }
 }
 
@@ -169,9 +242,16 @@ export default async function BlogPostPage({ params }: Props) {
 
   const content = blogContent[slug] ?? post.excerpt
   const { whatsappUrl, telegramUrl } = await fetchCheckoutLinks()
+  const articleJsonLd = buildArticleJsonLd(post, slug)
 
   return (
     <Box sx={{ pb: 12 }}>
+      <Script
+        id={`blog-jsonld-${slug}`}
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+
       {/* Hero */}
       <Box
         sx={{

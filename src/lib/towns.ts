@@ -2,6 +2,7 @@ import englandTowns from '@/content/towns/england.json'
 import scotlandTowns from '@/content/towns/scotland.json'
 import walesTowns from '@/content/towns/wales.json'
 import northernIrelandTowns from '@/content/towns/northern-ireland.json'
+import { getNearbyByDistance } from '@/lib/town-coords'
 
 export interface Town {
   name: string
@@ -83,7 +84,10 @@ export function getNearbyTowns(
   limit = 6
 ): Town[] {
   const towns = getTownsByCountry(countrySlug)
-  return towns.filter((t) => t.slug !== currentSlug).slice(0, limit)
+  const nearbySlugs = getNearbyByDistance(countrySlug, towns, currentSlug, limit)
+  return nearbySlugs
+    .map((s) => towns.find((t) => t.slug === s))
+    .filter((t): t is Town => t !== undefined)
 }
 
 export function getMoreTowns(

@@ -11,10 +11,15 @@ import { FooterSectionTitle } from '@/components/footer'
 import ArrowIcon from '@/assets/icons/material-symbols--call-made.svg'
 
 const quickLinks = [
-  { title: 'Buy in England', slug: '/buy/england/smartwhip-london' },
-  { title: 'Buy in Scotland', slug: '/buy/scotland/smartwhip-glasgow' },
-  { title: 'Buy in Wales', slug: '/buy/wales/smartwhip-cardiff' },
-  { title: 'Buy in N. Ireland', slug: '/buy/northern-ireland/smartwhip-belfast' },
+  { title: 'SmartWhip London', slug: '/buy/england/smartwhip-london' },
+  { title: 'SmartWhip Manchester', slug: '/buy/england/smartwhip-manchester' },
+  { title: 'SmartWhip Birmingham', slug: '/buy/england/smartwhip-birmingham' },
+  { title: 'SmartWhip Leeds', slug: '/buy/england/smartwhip-leeds' },
+  { title: 'SmartWhip Bristol', slug: '/buy/england/smartwhip-bristol' },
+  { title: 'SmartWhip Glasgow', slug: '/buy/scotland/smartwhip-glasgow' },
+  { title: 'SmartWhip Edinburgh', slug: '/buy/scotland/smartwhip-edinburgh' },
+  { title: 'SmartWhip Cardiff', slug: '/buy/wales/smartwhip-cardiff' },
+  { title: 'SmartWhip Belfast', slug: '/buy/northern-ireland/smartwhip-belfast' },
   { title: 'About SmartWhip', slug: '/about' },
 ]
 
