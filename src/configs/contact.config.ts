@@ -10,18 +10,20 @@ export const WHATSAPP_URL =
 export const TELEGRAM_URL =
   process.env.NEXT_PUBLIC_TELEGRAM_URL ?? `https://t.me/${TELEGRAM_USERNAME}`
 
-export function buildWhatsAppOrderUrl(location: string) {
+/** Build a WhatsApp order link using the provided base URL (base of wa.me/…) */
+export function buildWhatsAppOrderUrl(location: string, baseUrl?: string): string {
+  const base = (baseUrl ?? WHATSAPP_URL).split('?')[0]
   const msg = encodeURIComponent(
     `hello, I'm interested in purchasing are you currently active? I'm in ${location}`
   )
-  const base = WHATSAPP_URL.split('?')[0]
   return `${base}?text=${msg}`
 }
 
-export function buildTelegramOrderUrl(location: string) {
+/** Build a Telegram order link using the provided base URL (base of t.me/…) */
+export function buildTelegramOrderUrl(location: string, baseUrl?: string): string {
+  const base = (baseUrl ?? TELEGRAM_URL).split('?')[0]
   const msg = encodeURIComponent(
     `hello, I'm interested in purchasing are you currently active? I'm in ${location}`
   )
-  const base = TELEGRAM_URL.split('?')[0]
   return `${base}?text=${msg}`
 }

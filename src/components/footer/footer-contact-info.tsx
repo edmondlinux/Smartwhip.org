@@ -1,6 +1,6 @@
 'use client'
 
-import React, { FC, ReactNode } from 'react'
+import React, { FC, ReactNode, useEffect, useState } from 'react'
 import { Box, Typography } from '@mui/material'
 import { FooterSectionTitle } from '@/components/footer'
 import { WHATSAPP_URL } from '@/configs/contact.config'
@@ -66,6 +66,17 @@ const ContactInfoItem: FC<ContactInfoItemProps> = ({
 }
 
 const FooterContactInfo: FC = () => {
+  const [whatsappUrl, setWhatsappUrl] = useState(WHATSAPP_URL)
+
+  useEffect(() => {
+    fetch('/api/checkout-links')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data?.whatsappUrl) setWhatsappUrl(data.whatsappUrl)
+      })
+      .catch(() => {})
+  }, [])
+
   return (
     <Box sx={{ mb: { xs: 4, md: 0 } }}>
       <FooterSectionTitle title='Contact Info' />
@@ -83,7 +94,7 @@ const FooterContactInfo: FC = () => {
       <ContactInfoItem
         value='WhatsApp / Telegram'
         label='Available 7 days a week'
-        link={WHATSAPP_URL}
+        link={whatsappUrl}
         icon={
           <Box
             component={PhoneIcon}

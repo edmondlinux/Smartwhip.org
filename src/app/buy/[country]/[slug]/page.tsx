@@ -20,6 +20,7 @@ import {
 } from '@/lib/towns'
 import { getWikiSummary } from '@/lib/wikipedia'
 import { buildWhatsAppOrderUrl, buildTelegramOrderUrl } from '@/configs/contact.config'
+import { fetchCheckoutLinks } from '@/lib/linkmanager'
 
 export const dynamicParams = true
 
@@ -204,10 +205,13 @@ export default async function TownPage({ params }: Props) {
   const moreTowns = getMoreTowns(town.countrySlug, slug, 6, 20)
   const crossTowns = getCrossTowns(town.countrySlug, 9)
 
-  const wiki = await getWikiSummary(town.name)
+  const [wiki, checkoutLinks] = await Promise.all([
+    getWikiSummary(town.name),
+    fetchCheckoutLinks(),
+  ])
 
-  const whatsappUrl = buildWhatsAppOrderUrl(town.name)
-  const telegramUrl = buildTelegramOrderUrl(town.name)
+  const whatsappUrl = buildWhatsAppOrderUrl(town.name, checkoutLinks.whatsappUrl)
+  const telegramUrl = buildTelegramOrderUrl(town.name, checkoutLinks.telegramUrl)
 
   const countryTowns = Object.entries(COUNTRIES)
     .filter(([k]) => k !== town.countrySlug)

@@ -44,10 +44,23 @@ public/
 ## Key features
 
 - **Town pages**: `/buy/[country]/[slug]` — statically generated for every UK town
-- **Checkout**: WhatsApp and Telegram order links (no cart system)
+- **Checkout**: WhatsApp and Telegram order links (no cart system); links fetched live from Linkmanager API
 - **SEO**: Canonical tags, location-specific metadata, internal linking
 - **Wikipedia integration**: `src/lib/wikipedia.ts` fetches town content for SEO
 - **Search**: Town search on the homepage (`src/app/api/search-towns/route.ts`)
+
+## Environment variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Fallback WhatsApp number (default `447700000000`) |
+| `NEXT_PUBLIC_TELEGRAM_USERNAME` | No | Fallback Telegram username (default `smartwhipuk`) |
+| `NEXT_PUBLIC_WHATSAPP_URL` | No | Fallback WhatsApp base URL |
+| `NEXT_PUBLIC_TELEGRAM_URL` | No | Fallback Telegram base URL |
+| `LINKMANAGER_BASE_URL` | No | Base URL of the Linkmanager instance (e.g. `https://links.example.com`) |
+| `LINKMANAGER_SLUG` | No | Website slug registered in Linkmanager |
+
+When `LINKMANAGER_BASE_URL` and `LINKMANAGER_SLUG` are set, checkout links (WhatsApp and Telegram URLs) are fetched from `GET {LINKMANAGER_BASE_URL}/api/public/websites/{LINKMANAGER_SLUG}/links` with a 60-second revalidation window. The `NEXT_PUBLIC_WHATSAPP_*` / `NEXT_PUBLIC_TELEGRAM_*` values act as fallbacks if the API is unreachable.
 
 ## Data
 

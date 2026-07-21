@@ -15,7 +15,7 @@ import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 
-import { buildWhatsAppOrderUrl, buildTelegramOrderUrl } from '@/configs/contact.config'
+import { buildWhatsAppOrderUrl, buildTelegramOrderUrl, WHATSAPP_URL, TELEGRAM_URL } from '@/configs/contact.config'
 
 const BRANDS: Record<string, { name: string; image: string; price: string }> = {
   smartwhip: { name: 'SmartWhip', image: '/images/smartwhip.jpeg', price: '£30 / £130 box of 6' },
@@ -107,6 +107,10 @@ function OrderPageInner() {
   const [loading, setLoading] = useState(false)
   const [selectedLocation, setSelectedLocation] = useState<LocationResult | null>(null)
   const [highlightedIndex, setHighlightedIndex] = useState(-1)
+  const [checkoutBaseUrls, setCheckoutBaseUrls] = useState({
+    whatsappUrl: WHATSAPP_URL,
+    telegramUrl: TELEGRAM_URL,
+  })
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -170,11 +174,25 @@ function OrderPageInner() {
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
+  useEffect(() => {
+    fetch('/api/checkout-links')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data?.whatsappUrl || data?.telegramUrl) {
+          setCheckoutBaseUrls({
+            whatsappUrl: data.whatsappUrl ?? WHATSAPP_URL,
+            telegramUrl: data.telegramUrl ?? TELEGRAM_URL,
+          })
+        }
+      })
+      .catch(() => {})
+  }, [])
+
   const whatsappUrl = selectedLocation
-    ? buildWhatsAppOrderUrl(selectedLocation.displayName)
+    ? buildWhatsAppOrderUrl(selectedLocation.displayName, checkoutBaseUrls.whatsappUrl)
     : null
   const telegramUrl = selectedLocation
-    ? buildTelegramOrderUrl(selectedLocation.displayName)
+    ? buildTelegramOrderUrl(selectedLocation.displayName, checkoutBaseUrls.telegramUrl)
     : null
 
   return (

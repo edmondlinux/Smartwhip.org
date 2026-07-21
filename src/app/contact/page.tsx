@@ -5,7 +5,9 @@ import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
 import Button from '@mui/material/Button'
 
-import { WHATSAPP_URL, TELEGRAM_URL } from '@/configs/contact.config'
+import { fetchCheckoutLinks } from '@/lib/linkmanager'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Contact SmartWhip UK | Order via WhatsApp or Telegram',
@@ -14,7 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://smartwhip.org/contact' },
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { whatsappUrl: WHATSAPP_URL, telegramUrl: TELEGRAM_URL } = await fetchCheckoutLinks()
   return (
     <Box sx={{ pb: 12 }}>
       {/* Hero */}

@@ -1,11 +1,12 @@
 'use client'
 
-import React, { FC, ReactNode } from 'react'
+import React, { FC, ReactNode, useEffect, useState } from 'react'
 import { SxProps } from '@mui/material'
 import Box from '@mui/material/Box'
 import Link from '@mui/material/Link'
+import { WHATSAPP_URL } from '@/configs/contact.config'
 
-export const socialLinks: ISocialLink[] = [
+const STATIC_SOCIAL_LINKS = [
   {
     name: 'Facebook',
     link: 'https://www.instagram.com/smartwhipsheffield.ngu.shey',
@@ -16,13 +17,20 @@ export const socialLinks: ISocialLink[] = [
   },
   {
     name: 'WhatsApp',
-    link: 'https://wa.me/447476690829?text=Order%20now',
+    link: WHATSAPP_URL, // replaced at runtime from /api/checkout-links
   },
   {
     name: 'YouTube',
     link: 'https://www.instagram.com/smartwhipsheffield.ngu.shey',
   },
 ]
+
+export const socialLinks = STATIC_SOCIAL_LINKS
+
+interface ISocialLink {
+  name: string
+  link: string
+}
 
 interface SocialLinkItemProps {
   item: ISocialLink
@@ -70,6 +78,21 @@ interface Props {
 }
 
 const SocialLinks: FC<Props> = ({ sx }: Props) => {
+  const [whatsappUrl, setWhatsappUrl] = useState(WHATSAPP_URL)
+
+  useEffect(() => {
+    fetch('/api/checkout-links')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data?.whatsappUrl) setWhatsappUrl(data.whatsappUrl)
+      })
+      .catch(() => {})
+  }, [])
+
+  const links = STATIC_SOCIAL_LINKS.map((item) =>
+    item.name === 'WhatsApp' ? { ...item, link: whatsappUrl } : item
+  )
+
   return (
     <Box sx={{ ...sx }}>
       <Box
@@ -82,7 +105,7 @@ const SocialLinks: FC<Props> = ({ sx }: Props) => {
           listStyle: 'none',
         }}
       >
-        {socialLinks.map((item) => {
+        {links.map((item) => {
           let icon: ReactNode
           switch (item.name.toLowerCase()) {
             case 'facebook':
