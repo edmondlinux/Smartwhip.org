@@ -1,0 +1,112 @@
+I have imported the complete SEO report for my website from Google Search Console, including coverage, performance, indexing data, and all available information about indexed and non-indexed pages.
+
+Your task is to perform a comprehensive SEO audit and optimization based on this data.
+
+### Objectives
+
+1. **Analyze Indexing**
+
+   * Determine why only **12 pages are currently indexed** while the remaining pages are not.
+   * Identify the likely causes preventing Google from indexing the other pages (technical issues, duplicate content, crawlability, canonicalization, thin content, robots directives, internal linking, sitemap issues, etc.).
+   * Recommend the exact fixes required to maximize indexation.
+
+2. **Keyword Analysis**
+
+   * Analyze all keywords from the Google Search Console Performance report.
+   * Identify:
+
+     * High-impression, low-CTR keywords.
+     * Keywords ranking between positions 8–30 with strong potential.
+     * Missing keyword opportunities.
+     * Long-tail keyword opportunities.
+     * Commercial and transactional keywords worth targeting.
+   * Group related keywords into topical clusters.
+
+3. **Content Strategy**
+
+   * Identify which existing pages should be optimized to better match the keywords Google is already associating with them.
+   * Recommend changes to:
+
+     * Titles
+     * Meta descriptions
+     * H1/H2 headings
+     * Page structure
+     * Internal linking
+     * Content depth
+     * Image alt text
+     * Schema markup (where applicable)
+
+4. **Create New Pages**
+
+   * Identify valuable keywords that deserve their own dedicated landing pages.
+   * For each new page:
+
+     * Explain why it should exist.
+     * Specify the primary keyword.
+     * Include supporting keywords.
+     * Provide a recommended URL slug.
+     * Write SEO-optimized content that is original, useful, and comprehensive.
+     * Include optimized title tags, meta descriptions, H1s, FAQs, and strong calls to action where appropriate.
+
+5. **Improve Existing Pages**
+
+   * Rewrite and expand existing pages where necessary to better satisfy search intent.
+   * Increase topical authority.
+   * Improve semantic relevance using related entities and naturally occurring keywords.
+   * Avoid keyword stuffing while ensuring the content is highly optimized for modern search engines.
+
+6. **Homepage Optimization**
+
+   * The homepage is already performing well, but it should be further optimized.
+   * Analyze its current performance and recommend improvements that could increase:
+
+     * Organic traffic
+     * Click-through rate (CTR)
+     * Keyword rankings
+     * User engagement
+     * Conversions
+
+7. **Technical SEO**
+
+   * Review:
+
+     * Internal linking
+     * URL structure
+     * Sitemap
+     * Canonical tags
+     * Robots directives
+     * Crawl depth
+     * Duplicate content
+     * Thin pages
+     * Redirects
+     * Structured data opportunities
+   * Suggest improvements that follow Google's latest SEO best practices.
+
+8. **Prioritize Recommendations**
+
+   * Rank every recommendation by expected SEO impact (High, Medium, Low).
+   * Focus first on changes that are likely to generate the largest increases in organic traffic and indexing.
+
+### Output Requirements
+
+For every recommendation:
+
+* Explain why it is needed.
+* Reference the supporting data from Google Search Console where applicable.
+* Provide the exact content, metadata, or code changes required.
+* Write all new and revised content in a production-ready format.
+
+Your recommendations should follow Google's current Search Quality Guidelines and prioritize creating genuinely helpful, high-quality content for users.
+
+The ultimate goal is to maximize:
+
+* Organic traffic
+* Number of indexed pages
+* Search rankings
+* Click-through rate (CTR)
+* Topical authority
+* Content quality
+* User engagement
+* Conversions
+
+Base every recommendation on the imported Google Search Console data rather than making generic SEO suggestions.
