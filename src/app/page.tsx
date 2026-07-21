@@ -2,6 +2,7 @@ import { JSX } from 'react'
 import dynamic from 'next/dynamic'
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { fetchCheckoutLinks } from '@/lib/linkmanager'
 
 // components
 import Stack from '@mui/material/Stack'
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
   },
 }
 
-const productJsonLd = {
+const buildProductJsonLd = (whatsappUrl: string, telegramUrl: string) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -172,12 +173,12 @@ const productJsonLd = {
         {
           '@type': 'ServiceChannel',
           name: 'WhatsApp',
-          serviceUrl: 'https://wa.me',
+          serviceUrl: whatsappUrl,
         },
         {
           '@type': 'ServiceChannel',
           name: 'Telegram',
-          serviceUrl: 'https://t.me',
+          serviceUrl: telegramUrl,
         },
       ],
       hoursAvailable: {
@@ -194,9 +195,11 @@ const productJsonLd = {
       },
     },
   ],
-}
+})
 
-const HomePage = (): JSX.Element => {
+const HomePage = async (): Promise<JSX.Element> => {
+  const { whatsappUrl, telegramUrl } = await fetchCheckoutLinks()
+  const productJsonLd = buildProductJsonLd(whatsappUrl, telegramUrl)
   return (
     <>
       <Script

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { FC, ReactNode } from 'react'
+import React, { FC, ReactNode, useEffect, useState } from 'react'
 import { Box, Typography } from '@mui/material'
 import MuiLink from '@mui/material/Link'
 import RouterLink from 'next/link'
@@ -101,10 +101,27 @@ const LinkItem: FC<LinkItemProps> = ({ label, path, icon }) => {
 }
 
 const FooterSupportLinks: FC = () => {
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch('/api/checkout-links')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.whatsappUrl) setWhatsappUrl(data.whatsappUrl)
+      })
+      .catch(() => {})
+  }, [])
+
+  const resolvedLinks = supportLinks.map((item) =>
+    item.label === 'Live Chat (WhatsApp)' && whatsappUrl
+      ? { ...item, path: whatsappUrl }
+      : item
+  )
+
   return (
     <Box>
       <FooterSectionTitle title='Support' alignItems='flex-end' />
-      {supportLinks.map((item, index) => (
+      {resolvedLinks.map((item, index) => (
         <LinkItem
           key={item.label + String(index)}
           label={item.label}

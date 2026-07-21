@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 
 import { posts } from '../posts-data'
+import { fetchCheckoutLinks } from '@/lib/linkmanager'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -167,6 +168,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound()
 
   const content = blogContent[slug] ?? post.excerpt
+  const { whatsappUrl, telegramUrl } = await fetchCheckoutLinks()
 
   return (
     <Box sx={{ pb: 12 }}>
@@ -224,7 +226,7 @@ export default async function BlogPostPage({ params }: Props) {
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button
               component='a'
-              href='https://wa.me/447700000000'
+              href={whatsappUrl}
               target='_blank'
               rel='noopener noreferrer'
               variant='contained'
@@ -234,7 +236,7 @@ export default async function BlogPostPage({ params }: Props) {
             </Button>
             <Button
               component='a'
-              href='https://t.me/smartwhipuk'
+              href={telegramUrl}
               target='_blank'
               rel='noopener noreferrer'
               variant='contained'
