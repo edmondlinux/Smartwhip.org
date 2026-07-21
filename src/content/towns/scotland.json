@@ -1,0 +1,31 @@
+[
+  { "name": "Glasgow", "slug": "smartwhip-glasgow" },
+  { "name": "Edinburgh", "slug": "smartwhip-edinburgh" },
+  { "name": "Aberdeen", "slug": "smartwhip-aberdeen" },
+  { "name": "Dundee", "slug": "smartwhip-dundee" },
+  { "name": "Inverness", "slug": "smartwhip-inverness" },
+  { "name": "Stirling", "slug": "smartwhip-stirling" },
+  { "name": "Perth", "slug": "smartwhip-perth" },
+  { "name": "Dunfermline", "slug": "smartwhip-dunfermline" },
+
+  { "name": "Paisley", "slug": "smartwhip-paisley" },
+  { "name": "East Kilbride", "slug": "smartwhip-east-kilbride" },
+  { "name": "Livingston", "slug": "smartwhip-livingston" },
+  { "name": "Cumbernauld", "slug": "smartwhip-cumbernauld" },
+  { "name": "Hamilton", "slug": "smartwhip-hamilton" },
+  { "name": "Motherwell", "slug": "smartwhip-motherwell" },
+  { "name": "Coatbridge", "slug": "smartwhip-coatbridge" },
+  { "name": "Airdrie", "slug": "smartwhip-airdrie" },
+
+  { "name": "Kirkcaldy", "slug": "smartwhip-kirkcaldy" },
+  { "name": "Falkirk", "slug": "smartwhip-falkirk" },
+  { "name": "Ayr", "slug": "smartwhip-ayr" },
+  { "name": "Kilmarnock", "slug": "smartwhip-kilmarnock" },
+  { "name": "Greenock", "slug": "smartwhip-greenock" },
+  { "name": "Dumfries", "slug": "smartwhip-dumfries" },
+
+  { "name": "Elgin", "slug": "smartwhip-elgin" },
+  { "name": "Oban", "slug": "smartwhip-oban" },
+  { "name": "Fort William", "slug": "smartwhip-fort-william" },
+  { "name": "St Andrews", "slug": "smartwhip-st-andrews" }
+]

@@ -1,0 +1,23 @@
+[
+  { "name": "Belfast", "slug": "smartwhip-belfast" },
+  { "name": "Derry", "slug": "smartwhip-derry-londonderry" },
+  { "name": "Lisburn", "slug": "smartwhip-lisburn" },
+  { "name": "Newry", "slug": "smartwhip-newry" },
+  { "name": "Armagh", "slug": "smartwhip-armagh" },
+
+  { "name": "Craigavon", "slug": "smartwhip-craigavon" },
+  { "name": "Portadown", "slug": "smartwhip-portadown" },
+  { "name": "Lurgan", "slug": "smartwhip-lurgan" },
+
+  { "name": "Newtownabbey", "slug": "smartwhip-newtownabbey" },
+  { "name": "Castlereagh", "slug": "smartwhip-castlereagh" },
+  { "name": "Bangor", "slug": "smartwhip-bangor" },
+
+  { "name": "Ballymena", "slug": "smartwhip-ballymena" },
+  { "name": "Coleraine", "slug": "smartwhip-coleraine" },
+  { "name": "Antrim", "slug": "smartwhip-antrim" },
+  { "name": "Larne", "slug": "smartwhip-larne" },
+
+  { "name": "Omagh", "slug": "smartwhip-omagh" },
+  { "name": "Enniskillen", "slug": "smartwhip-enniskillen" }
+]

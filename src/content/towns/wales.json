@@ -1,0 +1,15 @@
+[
+  { "name": "Cardiff", "slug": "smartwhip-cardiff" },
+  { "name": "Swansea", "slug": "smartwhip-swansea" },
+  { "name": "Newport", "slug": "smartwhip-newport" },
+  { "name": "Wrexham", "slug": "smartwhip-wrexham" },
+  { "name": "Merthyr Tydfil", "slug": "smartwhip-merthyr-tydfil" },
+  { "name": "Barry", "slug": "smartwhip-barry" },
+  { "name": "Bridgend", "slug": "smartwhip-bridgend" },
+  { "name": "Neath", "slug": "smartwhip-neath" },
+  { "name": "Port Talbot", "slug": "smartwhip-port-talbot" },
+  { "name": "Cwmbran", "slug": "smartwhip-cwmbran" },
+  { "name": "Caerphilly", "slug": "smartwhip-caerphilly" },
+  { "name": "Bangor", "slug": "smartwhip-bangor" },
+  { "name": "Aberystwyth", "slug": "smartwhip-aberystwyth" }
+]
