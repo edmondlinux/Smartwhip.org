@@ -49,6 +49,7 @@ const HomeOurMotivation = () => {
             <Box>
               <SectionTitle>WHY CHOOSE SMARTWHIP UK</SectionTitle>
               <Typography
+                component='h2'
                 variant='h1'
                 sx={{
                   fontSize: { xs: 20, md: 26, lg: 32 },
@@ -65,7 +66,8 @@ const HomeOurMotivation = () => {
                   lineHeight: 1.8,
                 }}
               >
-                We&apos;re committed to getting your SmartWhip canisters to you quickly, safely, and at the best price in the UK.
+                We&apos;re committed to getting your SmartWhip canisters to you
+                quickly, safely, and at the best price in the UK.
               </Typography>
             </Box>
           </Grid>
