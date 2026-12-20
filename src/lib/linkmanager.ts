@@ -41,7 +41,9 @@ export async function fetchCheckoutLinks(): Promise<CheckoutLinks> {
   try {
     const res = await fetch(
       `${LINKMANAGER_BASE_URL}/api/public/websites/${LINKMANAGER_SLUG}/links`,
-      { next: { revalidate: 60 } }
+      // Without a timeout a hung Linkmanager stalls the whole page render --
+      // the config fallback is always available, so never wait long for it.
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(2500) }
     )
 
     if (!res.ok) return fallback
