@@ -17,6 +17,14 @@ function loadTowns(file) {
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'))
 }
 
+// Blog slugs are declared in a TypeScript module, so read them out rather than
+// maintaining a second copy here that can drift.
+function loadBlogSlugs() {
+  const filePath = path.join(__dirname, '..', 'src', 'app', 'blog', 'posts-data.ts')
+  const src = fs.readFileSync(filePath, 'utf-8')
+  return [...src.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
+}
+
 function urlset(urls) {
   const urlTags = urls
     .map(({ loc, priority, changefreq }) =>
@@ -69,6 +77,15 @@ const rootUrls = [
   { loc: `${BASE_URL}/about`, priority: '0.7', changefreq: 'monthly' },
   { loc: `${BASE_URL}/blog`, priority: '0.7', changefreq: 'weekly' },
 ]
+
+// Blog posts -- previously absent from the sitemap entirely.
+for (const slug of loadBlogSlugs()) {
+  rootUrls.push({
+    loc: `${BASE_URL}/blog/${slug}`,
+    priority: '0.7',
+    changefreq: 'monthly',
+  })
+}
 
 const rootXml = urlset(rootUrls)
 const rootFile = 'sitemap-root.xml'

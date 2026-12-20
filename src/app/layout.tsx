@@ -10,7 +10,6 @@ import { AppConfig } from '@/configs'
 // components
 // import AppBar from '@/components/appbar/app-bar'
 import Footer from '@/components/footer/footer'
-import FooterGithubBanner from '@/components/footer-github-banner'
 
 // @mui provider
 import MuiThemeProvider from '@/plugins/@mui/components/@mui-theme.provider'
@@ -22,7 +21,10 @@ import { AppContextProvider } from '@/contexts'
 import './globals.css'
 
 const AppBar = dynamic(() => import('@/components/appbar/app-bar'), {
-  loading: () => <div>Loading...</div>,
+  // The real app bar is position:fixed and takes no space in the document flow,
+  // so the placeholder must render nothing -- anything here appears as a stray
+  // block at the top-left of the page until the chunk loads.
+  loading: () => null,
   ssr: !!false,
 })
 
@@ -51,7 +53,6 @@ export default function RootLayout({
               <AppBar />
               {children}
               <Footer />
-              <FooterGithubBanner />
             </MuiThemeProvider>
           </AppContextProvider>
         </AppRouterCacheProvider>

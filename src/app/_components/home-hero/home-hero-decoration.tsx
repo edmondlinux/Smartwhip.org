@@ -15,17 +15,19 @@ import { animatedDecorations } from './home-hero-decoration.styles'
 const HomeHeroDecoration = () => {
   return (
     <Box
+      aria-hidden
       sx={{
         width: '100%',
         height: '100%',
         position: 'absolute',
         top: 0,
         left: 0,
+        pointerEvents: 'none',
       }}
     >
       {animatedDecorations.map((item, index) => (
         <Box
-          key={String(index)}
+          key={item.image.imageUrl}
           sx={{
             position: 'absolute',
             ...item.sxRoot,
@@ -41,8 +43,14 @@ const HomeHeroDecoration = () => {
                 src={item.image.imageUrl}
                 width={item.image.width}
                 height={item.image.height}
-                quality={90}
-                alt='Decoration img'
+                sizes={item.image.sizes}
+                // Both shots sit above the fold -- without this Next.js lazy-loads
+                // them, so they start downloading only after hydration.
+                priority={index === 0}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                quality={72}
+                style={{ width: '100%', height: 'auto' }}
+                alt=''
               />
             </Box>
           </motion.div>

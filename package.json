@@ -10,9 +10,11 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-sitemaps.js",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sitemaps": "node scripts/generate-sitemaps.js"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",

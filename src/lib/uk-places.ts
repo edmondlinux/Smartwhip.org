@@ -17,19 +17,31 @@ function toSlug(name: string): string {
   )
 }
 
-function normaliseCountry(region: string): { country: string; countrySlug: string } {
+function normaliseCountry(region: string): {
+  country: string
+  countrySlug: string
+} {
   const r = region.toLowerCase()
-  if (r.includes('scotland')) return { country: 'Scotland', countrySlug: 'scotland' }
-  if (r.includes('wales') || r.includes('cymru')) return { country: 'Wales', countrySlug: 'wales' }
-  if (r.includes('northern ireland')) return { country: 'Northern Ireland', countrySlug: 'northern-ireland' }
+  if (r.includes('scotland'))
+    return { country: 'Scotland', countrySlug: 'scotland' }
+  if (r.includes('wales') || r.includes('cymru'))
+    return { country: 'Wales', countrySlug: 'wales' }
+  if (r.includes('northern ireland'))
+    return { country: 'Northern Ireland', countrySlug: 'northern-ireland' }
   return { country: 'England', countrySlug: 'england' }
 }
 
-export async function searchUKPlaces(query: string, limit = 8): Promise<UKPlace[]> {
+export async function searchUKPlaces(
+  query: string,
+  limit = 8
+): Promise<UKPlace[]> {
   if (!query || query.trim().length < 2) return []
   try {
     const url = `https://api.postcodes.io/places?q=${encodeURIComponent(query.trim())}&limit=${limit}`
-    const res = await fetch(url, { next: { revalidate: 3600 } })
+    const res = await fetch(url, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(3000),
+    })
     if (!res.ok) return []
     const data = await res.json()
     if (!data.result || !Array.isArray(data.result)) return []
@@ -59,7 +71,9 @@ export async function searchUKPlaces(query: string, limit = 8): Promise<UKPlace[
   }
 }
 
-export async function resolveUKPlace(townName: string): Promise<UKPlace | null> {
+export async function resolveUKPlace(
+  townName: string
+): Promise<UKPlace | null> {
   const results = await searchUKPlaces(townName, 1)
   if (results.length > 0) return results[0]
   return {

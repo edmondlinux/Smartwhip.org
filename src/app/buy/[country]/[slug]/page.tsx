@@ -42,7 +42,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country, slug } = await params
   const town = getTown(country, slug) ?? getDynamicTown(country, slug)
 
-  const title = `Buy SmartWhip in ${town.name} | Fast Delivery | SmartWhip UK`
+  // Title order is driven by Search Console data, not by how we talk internally:
+  //   * "SmartWhip {town}" is the exact query people type -- it leads.
+  //   * "same day" is this site's single best performer (pos ~2.2, 33% CTR).
+  //   * "cream charger" is a ~1,500-impression/2-month cluster the site had no
+  //     coverage of at all, while a competitor ranks pos 4 for it.
+  // "Buy ... | SmartWhip UK" led with a phrase nobody searches and spent the
+  // most valuable part of the title on brand padding.
+  const title = `SmartWhip ${town.name} – Same Day Cream Charger Delivery`
 
   const descriptions = [
       `Order SmartWhip 640g N₂O cream chargers in ${town.name}, ${town.country}. Fast delivery under 30 minutes via WhatsApp or Telegram — no account needed. Genuine SmartWhip, discreet packaging, 7 days a week.`,
@@ -74,19 +81,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slugHash = slug.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
   const description = descriptions[slugHash % descriptions.length]
 
+  // NOTE: Google has ignored <meta name="keywords"> since 2009. This list is
+  // kept short and honest for the minor engines that still read it -- the real
+  // targeting lives in the title, the H1 and the section headings below.
   const keywords = [
-    `Smartwhip ${town.name}`,
-    `Buy Smartwhip near ${town.name}`,
-    `Smartwhip for sale in ${town.name}`,
-    `Cream chargers ${town.name}`,
-    `Smart whip ${town.name}`,
-    `Smartwhips ${town.name}`,
-    `SmartWhip delivery ${town.name}`,
-    `buy cream chargers ${town.name}`,
-    `N2O cream chargers ${town.name}`,
+    `SmartWhip ${town.name}`,
+    `SmartWhip near me ${town.name}`,
+    `cream chargers ${town.name}`,
     `cream charger delivery ${town.name}`,
+    `SmartWhip same day delivery ${town.name}`,
+    `nitrous oxide ${town.name}`,
+    `FastGas ${town.name}`,
     `SmartWhip 640g ${town.name}`,
-    `SmartWhip UK ${town.name}`,
   ]
 
   const pageUrl = `${SITE_URL}/buy/${town.countrySlug}/${slug}`
@@ -365,7 +371,7 @@ export default async function TownPage({ params }: Props) {
               mb: 2,
             }}
           >
-            SmartWhip in {town.name}
+            SmartWhip Cream Chargers in {town.name}
           </Typography>
           <Typography sx={{ fontSize: { xs: 16, md: 20 }, opacity: 0.88, mb: 5, maxWidth: 560, mx: 'auto' }}>
             Premium 640g N₂O cream chargers delivered fast across {town.name}.
