@@ -1,10 +1,6 @@
 import { Theme } from '@emotion/react'
 import { SxProps } from '@mui/material'
-import {
-  TargetAndTransition,
-  Transition,
-  VariantLabels,
-} from 'framer-motion'
+import { TargetAndTransition, Transition, VariantLabels } from 'framer-motion'
 
 type AnimateDecoration = {
   sxRoot: SxProps<Theme>
@@ -16,43 +12,32 @@ type AnimateDecoration = {
     imageUrl: string
     width: number
     height: number
+    sizes: string
   }
 }
 
+/**
+ * Hero product shots.
+ *
+ * Only genuine SmartWhip product imagery belongs here. The agency template this
+ * site started from shipped a flowerpot, paperclips, loose papers, marker pens
+ * and a smartphone in this array -- roughly 1 MB of above-the-fold PNGs that had
+ * nothing to do with the product -- and they have been removed.
+ */
 export const animatedDecorations: Array<AnimateDecoration> = [
   {
+    // Angled canister -- upper left.
     sxRoot: {
-      top: -30,
-      right: 40,
+      top: { xs: -10, md: 0 },
+      left: { xs: -56, md: -10, lg: 10 },
     },
     sxImgContainer: {
-      width: 330,
+      width: { xs: 180, sm: 230, md: 300, lg: 350 },
     },
-    initial: { rotate: -20, opacity: 0, scale: 2, x: 200 },
+    initial: { rotate: 10, opacity: 0, scale: 1.15, x: -80 },
     animate: { rotate: 0, opacity: 1, scale: 1, x: 0 },
     transition: {
-      delay: 0.35,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/flowerpot.png',
-      width: 550,
-      height: 471,
-    },
-  },
-  {
-    sxRoot: {
-      top: 0,
-      left: 0,
-    },
-    sxImgContainer: {
-      width: 250,
-    },
-    initial: { rotate: 10, opacity: 0, scale: 1.25, x: -100 },
-    animate: { rotate: 0, opacity: 1, scale: 1, x: 0 },
-    transition: {
-      delay: 0.35,
+      delay: 0.2,
       type: 'spring',
       bounce: 0,
     },
@@ -60,127 +45,23 @@ export const animatedDecorations: Array<AnimateDecoration> = [
       imageUrl: '/images/hero/smartwhip-angle.png',
       width: 458,
       height: 309,
+      sizes:
+        '(max-width: 600px) 180px, (max-width: 900px) 230px, (max-width: 1200px) 300px, 350px',
     },
   },
   {
+    // Retail case -- lower right, mirroring the canister across the headline.
     sxRoot: {
-      left: 234,
-      bottom: 272,
-      transform: 'rotate(-45deg)',
+      right: { xs: -64, md: -40, lg: -20 },
+      bottom: { xs: -30, md: -50, lg: -64 },
     },
     sxImgContainer: {
-      width: 40,
+      width: { xs: 220, sm: 280, md: 380, lg: 450 },
     },
-    initial: { rotate: -50, opacity: 0, y: 400 },
-    animate: { rotate: 0, opacity: 1, y: 0 },
+    initial: { rotate: 0, opacity: 0, scale: 1.1, x: 120 },
+    animate: { rotate: -28, opacity: 1, scale: 1, x: 0 },
     transition: {
-      delay: 0.52,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/paperclip.png',
-      width: 100,
-      height: 90,
-    },
-  },
-  {
-    sxRoot: {
-      left: 274,
-      bottom: 216,
-      transform: 'rotate(13deg)',
-    },
-    sxImgContainer: {
-      width: 40,
-    },
-    initial: { rotate: -50, opacity: 0, y: 400 },
-    animate: { rotate: 0, opacity: 1, y: 0 },
-    transition: {
-      delay: 0.52,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/paperclip.png',
-      width: 100,
-      height: 90,
-    },
-  },
-  {
-    sxRoot: {
-      left: -110,
-      bottom: -160,
-    },
-    sxImgContainer: {
-      width: 520,
-    },
-    initial: { rotate: 0, opacity: 0, y: 300 },
-    animate: { rotate: 0, opacity: 1, y: 0 },
-    transition: {
-      delay: 0.35,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/papers.png',
-      width: 900,
-      height: 1000,
-    },
-  },
-  {
-    sxRoot: {
-      left: 270,
-      bottom: 106,
-    },
-    sxImgContainer: {
-      width: 148,
-    },
-    initial: { rotate: -50, opacity: 0, y: 400 },
-    animate: { rotate: 0, opacity: 1, y: 0 },
-    transition: {
-      delay: 0.52,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/edding.png',
-      width: 217,
-      height: 320,
-    },
-  },
-  {
-    sxRoot: {
-      bottom: 0,
-      left: 100,
-    },
-    sxImgContainer: {
-      width: 200,
-    },
-    initial: { rotate: -50, opacity: 0, y: 400 },
-    animate: { rotate: 0, opacity: 1, y: 0 },
-    transition: {
-      delay: 0.48,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/marker.png',
-      width: 200,
-      height: 300,
-    },
-  },
-  {
-    sxRoot: {
-      right: -60,
-      bottom: -84,
-    },
-    sxImgContainer: {
-      width: 460,
-    },
-    initial: { rotate: 0, opacity: 0, scale: 1.1, x: 200 },
-    animate: { rotate: -32, opacity: 1, scale: 1, x: 0 },
-    transition: {
-      delay: 0.35,
+      delay: 0.3,
       type: 'spring',
       bounce: 0,
     },
@@ -188,27 +69,8 @@ export const animatedDecorations: Array<AnimateDecoration> = [
       imageUrl: '/images/hero/smartwhip-box.png',
       width: 500,
       height: 480,
-    },
-  },
-  {
-    sxRoot: {
-      bottom: -90,
-      right: 320,
-    },
-    sxImgContainer: {
-      width: 206,
-    },
-    initial: { rotate: 20, opacity: 0, scale: 1.1, x: 200 },
-    animate: { rotate: -6, opacity: 1, scale: 1, x: 0 },
-    transition: {
-      delay: 0.2,
-      type: 'spring',
-      bounce: 0,
-    },
-    image: {
-      imageUrl: '/images/hero/smartphone.png',
-      width: 500,
-      height: 500,
+      sizes:
+        '(max-width: 600px) 220px, (max-width: 900px) 280px, (max-width: 1200px) 380px, 450px',
     },
   },
 ]

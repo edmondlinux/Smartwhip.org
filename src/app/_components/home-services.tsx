@@ -15,20 +15,14 @@ import { useTheme } from '@mui/material/styles'
 // constants
 import { services } from '@/constants/service'
 
-
 type ServiceItemProps = {
   item: IService
 }
 const HomeServiceItem = ({ item }: ServiceItemProps) => {
-  const onClick = (slug: string) => {
-    console.log('slug->', slug)
-  }
-
   return (
     <Grid size={{ xs: 12, md: 6, lg: 4 }}>
       <Box
         sx={{
-          cursor: 'pointer',
           borderRadius: 4,
           px: 5,
           py: 4,
@@ -42,29 +36,21 @@ const HomeServiceItem = ({ item }: ServiceItemProps) => {
           '&:hover': {
             boxShadow: 2,
             transform: 'translateY(-4px)',
-
-            '& button': {
-              opacity: 1,
-            },
           },
         }}
-        onClick={() => onClick(item.slug)}
       >
-        <Box
-          sx={{
-            img: {
-              height: 64,
-              width: 'auto',
-            },
-            mb: 3,
-          }}
-        >
-          <Image
-            src={item.image as string}
-            alt={item.title}
-            width={100}
-            height={100}
-          />
+        <Box sx={{ mb: 3, height: 64, display: 'flex', alignItems: 'center' }}>
+          {item.svgIcon ? (
+            <Box
+              component={item.svgIcon}
+              aria-hidden
+              sx={{
+                height: 56,
+                width: 56,
+                color: 'primary.main',
+              }}
+            />
+          ) : null}
         </Box>
         <Typography
           component='h3'
@@ -134,6 +120,7 @@ const HomeServices = () => {
             </Typography>
           </Box>
           <Typography
+            component='h2'
             variant='h1'
             sx={{
               mb: 2,
@@ -232,7 +219,8 @@ const HomeServices = () => {
 
         <Box sx={{ textAlign: 'center', mt: 5, color: '#fbfbfb' }}>
           <Typography>
-            SmartWhip UK — delivering premium cream chargers to your door in under 30 minutes.
+            SmartWhip UK — delivering premium cream chargers to your door in
+            under 30 minutes.
           </Typography>
         </Box>
       </Container>
