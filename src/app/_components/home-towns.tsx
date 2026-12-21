@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -14,13 +15,30 @@ import Paper from '@mui/material/Paper'
 import CircularProgress from '@mui/material/CircularProgress'
 
 const SearchIcon = () => (
-  <svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
+  <svg
+    width='20'
+    height='20'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+  >
     <circle cx='11' cy='11' r='8' />
     <path d='m21 21-4.35-4.35' />
   </svg>
 )
 
 import { getAllTowns, COUNTRIES, type TownWithCountry } from '@/lib/towns'
+import {
+  BUY_OPTIONS,
+  PRICE_SINGLE,
+  PRICE_CASE,
+  CASE_SIZE,
+} from '@/constants/product'
+
+// Every card shows the same cylinder, so the browser downloads it once and
+// serves the remaining cards from cache.
+const CARD_IMAGE = BUY_OPTIONS[0].image
 
 const ALL_TOWNS = getAllTowns()
 
@@ -34,54 +52,116 @@ const COUNTRY_COLORS: Record<string, string> = {
 const TownCard = ({ town }: { town: TownWithCountry }) => {
   const color = COUNTRY_COLORS[town.countrySlug] ?? '#087ae7'
   return (
-    <Grid size={{ xs: 6, sm: 4, md: 3, lg: 2 }}>
+    <Grid size={{ xs: 6, sm: 4, md: 3 }}>
       <Link
         href={`/buy/${town.countrySlug}/${town.slug}`}
         style={{ textDecoration: 'none' }}
       >
         <Box
           sx={{
-            p: 2,
             borderRadius: 3,
             backgroundColor: 'background.paper',
             boxShadow: 1,
-            textAlign: 'center',
             cursor: 'pointer',
             transition: 'all 0.2s',
             height: '100%',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 1,
+            overflow: 'hidden',
+            border: '1px solid transparent',
             '&:hover': {
               transform: 'translateY(-3px)',
               boxShadow: 3,
               borderColor: color,
             },
-            border: '1px solid transparent',
           }}
         >
+          {/* Product shot — the cards previously carried no image of what is
+              actually being sold. */}
           <Box
             sx={{
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              backgroundColor: color,
-            }}
-          />
-          <Typography
-            sx={{
-              fontWeight: 600,
-              fontSize: { xs: 12, md: 14 },
-              lineHeight: 1.3,
+              position: 'relative',
+              backgroundColor: 'rgba(8,122,231,0.06)',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              py: 1.5,
             }}
           >
-            {town.name}
-          </Typography>
-          <Typography sx={{ fontSize: 10, color: 'text.disabled' }}>
-            {town.country}
-          </Typography>
+            <Image
+              src={CARD_IMAGE.src}
+              width={CARD_IMAGE.width}
+              height={CARD_IMAGE.height}
+              alt={`SmartWhip 640g cream charger delivered in ${town.name}`}
+              sizes='(max-width: 600px) 45vw, (max-width: 900px) 30vw, 220px'
+              style={{ width: 'auto', height: 104, objectFit: 'contain' }}
+            />
+            <Box
+              sx={{
+                position: 'absolute',
+                top: 8,
+                left: 8,
+                width: 8,
+                height: 8,
+                borderRadius: '50%',
+                backgroundColor: color,
+              }}
+            />
+          </Box>
+
+          <Box
+            sx={{
+              p: 1.75,
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0.25,
+              flexGrow: 1,
+            }}
+          >
+            <Typography
+              sx={{
+                fontWeight: 700,
+                fontSize: { xs: 13, md: 15 },
+                lineHeight: 1.3,
+                color: 'text.primary',
+              }}
+            >
+              SmartWhip {town.name}
+            </Typography>
+            <Typography sx={{ fontSize: 10, color: 'text.disabled', mb: 0.75 }}>
+              {town.country}
+            </Typography>
+
+            <Box sx={{ mt: 'auto' }}>
+              <Typography
+                sx={{
+                  fontSize: { xs: 15, md: 17 },
+                  fontWeight: 800,
+                  color: 'primary.main',
+                  lineHeight: 1.2,
+                }}
+              >
+                {PRICE_SINGLE}
+                <Typography
+                  component='span'
+                  sx={{
+                    fontSize: 10,
+                    fontWeight: 500,
+                    color: 'text.disabled',
+                    ml: 0.5,
+                  }}
+                >
+                  per cylinder
+                </Typography>
+              </Typography>
+              <Typography
+                sx={{ fontSize: 11, color: 'text.secondary', fontWeight: 600 }}
+              >
+                {PRICE_CASE} for a case of {CASE_SIZE}
+              </Typography>
+            </Box>
+          </Box>
         </Box>
       </Link>
     </Grid>
@@ -164,7 +244,10 @@ export default function HomeTowns() {
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+      if (
+        wrapperRef.current &&
+        !wrapperRef.current.contains(e.target as Node)
+      ) {
         setDropdownOpen(false)
       }
     }
@@ -225,17 +308,23 @@ export default function HomeTowns() {
               mb: 4,
             }}
           >
-            We deliver SmartWhip 640g N₂O to major towns and cities across England,
-            Scotland, Wales and Northern Ireland. Search for your area below.
+            We deliver SmartWhip 640g N₂O to major towns and cities across
+            England, Scotland, Wales and Northern Ireland. Search for your area
+            below.
           </Typography>
 
           {/* Search with Dropdown */}
-          <Box ref={wrapperRef} sx={{ position: 'relative', maxWidth: 480, mx: 'auto', mb: 3 }}>
+          <Box
+            ref={wrapperRef}
+            sx={{ position: 'relative', maxWidth: 480, mx: 'auto', mb: 3 }}
+          >
             <TextField
               value={search}
               onChange={handleSearchChange}
               onKeyDown={handleKeyDown}
-              onFocus={() => { if (dropdownItems.length > 0) setDropdownOpen(true) }}
+              onFocus={() => {
+                if (dropdownItems.length > 0) setDropdownOpen(true)
+              }}
               placeholder='Search any UK town or city...'
               variant='outlined'
               fullWidth
@@ -285,8 +374,12 @@ export default function HomeTowns() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: 1.5,
-                        backgroundColor: highlightedIndex === idx ? 'action.hover' : 'background.paper',
-                        borderBottom: idx < dropdownItems.length - 1 ? '1px solid' : 'none',
+                        backgroundColor:
+                          highlightedIndex === idx
+                            ? 'action.hover'
+                            : 'background.paper',
+                        borderBottom:
+                          idx < dropdownItems.length - 1 ? '1px solid' : 'none',
                         borderColor: 'divider',
                         '&:hover': { backgroundColor: 'action.hover' },
                       }}
@@ -301,15 +394,30 @@ export default function HomeTowns() {
                         }}
                       />
                       <Box sx={{ flex: 1, textAlign: 'left' }}>
-                        <Typography sx={{ fontWeight: 600, fontSize: 14, lineHeight: 1.2 }}>
+                        <Typography
+                          sx={{
+                            fontWeight: 600,
+                            fontSize: 14,
+                            lineHeight: 1.2,
+                          }}
+                        >
                           SmartWhip {town.name}
                         </Typography>
-                        <Typography sx={{ fontSize: 11, color: 'text.disabled' }}>
-                          {town.country}{town.isDynamic ? ' · Available for delivery' : ''}
+                        <Typography
+                          sx={{ fontSize: 11, color: 'text.disabled' }}
+                        >
+                          {town.country}
+                          {town.isDynamic ? ' · Available for delivery' : ''}
                         </Typography>
                       </Box>
                       {town.isDynamic && (
-                        <Typography sx={{ fontSize: 10, color: 'primary.main', fontWeight: 600 }}>
+                        <Typography
+                          sx={{
+                            fontSize: 10,
+                            color: 'primary.main',
+                            fontWeight: 600,
+                          }}
+                        >
                           NEW
                         </Typography>
                       )}
@@ -321,7 +429,14 @@ export default function HomeTowns() {
           </Box>
 
           {/* Country filters */}
-          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              gap: 1,
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+            }}
+          >
             <Chip
               label='All UK'
               onClick={() => setActiveCountry(null)}
@@ -333,7 +448,9 @@ export default function HomeTowns() {
               <Chip
                 key={slug}
                 label={label}
-                onClick={() => setActiveCountry(activeCountry === slug ? null : slug)}
+                onClick={() =>
+                  setActiveCountry(activeCountry === slug ? null : slug)
+                }
                 variant={activeCountry === slug ? 'filled' : 'outlined'}
                 color={activeCountry === slug ? 'primary' : 'default'}
                 sx={{ fontWeight: 600 }}
@@ -365,7 +482,8 @@ export default function HomeTowns() {
         {filtered.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 8 }}>
             <Typography sx={{ color: 'text.secondary', fontSize: 16 }}>
-              No towns found for &quot;{search}&quot; — use the search bar above to find any UK town.
+              No towns found for &quot;{search}&quot; — use the search bar above
+              to find any UK town.
             </Typography>
           </Box>
         ) : (
