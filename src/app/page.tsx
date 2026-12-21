@@ -1,7 +1,6 @@
 import { JSX } from 'react'
 import dynamic from 'next/dynamic'
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { fetchCheckoutLinks } from '@/lib/linkmanager'
 
 // components
@@ -37,26 +36,25 @@ const PAGE_URL = SITE_URL
 const SITE_NAME = 'SMARTWHIP UK'
 const TITLE = 'BUY SMARTWHIP | SMART WHIP - SMARTWHIP UK - Fast Delivery'
 const DESCRIPTION =
-  "Need Smartwhip fast? Order now via WhatsApp or Telegram and get delivery to your postcode in under 30 minutes. Prices from just £30 each or £130 per case."
+  'Need Smartwhip fast? Order now via WhatsApp or Telegram and get delivery to your postcode in under 30 minutes. Prices from just £30 each or £130 per case.'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    'SmartWhip UK', 
-      'Buy Smartwhip online', 
-      'Smartwhip 640g', 
-      'Fastgas cylinders', 
-      'Cream Deluxe chargers', 
-      'Nitrous Oxide UK', 
-      'Cream chargers near me', 
-      'Smartwhip wholesale',
-      'Fastgas UK',
-      'Cream Deluxe UK',
-      'smart whip',
-      'smartwhip',
-      'smartwhip wholesale'
-    
+    'SmartWhip UK',
+    'Buy Smartwhip online',
+    'Smartwhip 640g',
+    'Fastgas cylinders',
+    'Cream Deluxe chargers',
+    'Nitrous Oxide UK',
+    'Cream chargers near me',
+    'Smartwhip wholesale',
+    'Fastgas UK',
+    'Cream Deluxe UK',
+    'smart whip',
+    'smartwhip',
+    'smartwhip wholesale',
   ],
   alternates: {
     canonical: PAGE_URL,
@@ -204,8 +202,8 @@ const HomePage = async (): Promise<JSX.Element> => {
   const productJsonLd = buildProductJsonLd(whatsappUrl, telegramUrl)
   return (
     <>
-      <Script
-        id='home-jsonld'
+      {/* Plain <script>, not next/script -- see the town page for why. */}
+      <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />

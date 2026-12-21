@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Script from 'next/script'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
@@ -246,8 +245,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <Box sx={{ pb: 12 }}>
-      <Script
-        id={`blog-jsonld-${slug}`}
+      {/* Plain <script>, not next/script -- see the town page for why. */}
+      <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
@@ -264,14 +263,25 @@ export default async function BlogPostPage({ params }: Props) {
         <Container maxWidth='md'>
           <Box sx={{ mb: 2 }}>
             <Link href='/blog' style={{ textDecoration: 'none' }}>
-              <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: 14, '&:hover': { color: '#fff' } }}>
+              <Typography
+                sx={{
+                  color: 'rgba(255,255,255,0.7)',
+                  fontSize: 14,
+                  '&:hover': { color: '#fff' },
+                }}
+              >
                 ← Back to Blog
               </Typography>
             </Link>
           </Box>
           <Typography
             variant='h1'
-            sx={{ fontWeight: 800, fontSize: { xs: 26, md: 44 }, lineHeight: 1.25, mb: 2 }}
+            sx={{
+              fontWeight: 800,
+              fontSize: { xs: 26, md: 44 },
+              lineHeight: 1.25,
+              mb: 2,
+            }}
           >
             {post.title}
           </Typography>
@@ -283,7 +293,15 @@ export default async function BlogPostPage({ params }: Props) {
       </Box>
 
       <Container maxWidth='md' sx={{ mt: 6 }}>
-        <Typography sx={{ fontSize: 16, lineHeight: 1.9, color: 'text.secondary', mb: 4, whiteSpace: 'pre-line' }}>
+        <Typography
+          sx={{
+            fontSize: 16,
+            lineHeight: 1.9,
+            color: 'text.secondary',
+            mb: 4,
+            whiteSpace: 'pre-line',
+          }}
+        >
           {content}
         </Typography>
 
@@ -303,14 +321,28 @@ export default async function BlogPostPage({ params }: Props) {
           <Typography sx={{ opacity: 0.9, mb: 3 }}>
             Fast delivery across the UK — message us now to place your order.
           </Typography>
-          <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              gap: 2,
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+            }}
+          >
             <Button
               component='a'
               href={whatsappUrl}
               target='_blank'
               rel='noopener noreferrer'
               variant='contained'
-              sx={{ backgroundColor: '#25D366', color: '#fff', fontWeight: 700, px: 4, borderRadius: 3, '&:hover': { backgroundColor: '#1db854' } }}
+              sx={{
+                backgroundColor: '#25D366',
+                color: '#fff',
+                fontWeight: 700,
+                px: 4,
+                borderRadius: 3,
+                '&:hover': { backgroundColor: '#1db854' },
+              }}
             >
               Order via WhatsApp
             </Button>
@@ -320,7 +352,14 @@ export default async function BlogPostPage({ params }: Props) {
               target='_blank'
               rel='noopener noreferrer'
               variant='contained'
-              sx={{ backgroundColor: '#229ED9', color: '#fff', fontWeight: 700, px: 4, borderRadius: 3, '&:hover': { backgroundColor: '#1a89be' } }}
+              sx={{
+                backgroundColor: '#229ED9',
+                color: '#fff',
+                fontWeight: 700,
+                px: 4,
+                borderRadius: 3,
+                '&:hover': { backgroundColor: '#1a89be' },
+              }}
             >
               Order via Telegram
             </Button>
