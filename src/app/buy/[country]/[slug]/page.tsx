@@ -278,6 +278,52 @@ function buildTownJsonLd(
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      // A top-level Product node. The page already described the product, but
+      // only nested inside hasOfferCatalog.itemListElement.itemOffered, which
+      // describes a catalogue entry rather than declaring the page's subject --
+      // Google will not build a Product rich result out of that nesting.
+      {
+        '@type': 'Product',
+        '@id': `${pageUrl}/#product`,
+        name: `SmartWhip 640g N₂O Cream Charger — ${town.name}`,
+        description: `Genuine SmartWhip 640g nitrous oxide cream chargers delivered across ${town.name}, ${town.country}, usually within 30 minutes. ${PRICE_SINGLE} per cylinder or ${PRICE_CASE} for a case of ${CASE_SIZE}.`,
+        sku: 'SW-640G',
+        mpn: 'SW640',
+        category: 'Cream Chargers / N₂O Cylinders',
+        brand: { '@type': 'Brand', name: 'SmartWhip' },
+        image: [
+          `${SITE_URL}${HERO_SHOT.src}`,
+          ...BUY_OPTIONS.map((o) => `${SITE_URL}${o.image.src}`),
+        ],
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'GBP',
+          lowPrice: PRICE_SINGLE.replace('£', ''),
+          highPrice: PRICE_CASE.replace('£', ''),
+          offerCount: BUY_OPTIONS.length,
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': `${pageUrl}/#localbusiness` },
+          areaServed: { '@type': 'City', name: town.name },
+          offers: BUY_OPTIONS.map((opt) => ({
+            '@type': 'Offer',
+            name: opt.title,
+            price: opt.price.replace('£', ''),
+            priceCurrency: 'GBP',
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            image: `${SITE_URL}${opt.image.src}`,
+            sku: opt.id === 'case' ? 'SW-640G-X6' : 'SW-640G',
+            seller: { '@id': `${pageUrl}/#localbusiness` },
+            areaServed: { '@type': 'City', name: town.name },
+            deliveryLeadTime: {
+              '@type': 'QuantitativeValue',
+              minValue: 15,
+              maxValue: 30,
+              unitCode: 'MIN',
+            },
+          })),
+        },
+      },
       {
         '@type': 'LocalBusiness',
         '@id': `${pageUrl}/#localbusiness`,
