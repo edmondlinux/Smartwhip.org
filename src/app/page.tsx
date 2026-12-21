@@ -31,12 +31,8 @@ const HomeContact = dynamic(() => import('./_components/home-contact'), {
 })
 
 import { SITE_URL } from '@/configs/app.config'
-import {
-  BUY_OPTIONS,
-  HERO_SHOT,
-  PRICE_SINGLE,
-  PRICE_CASE,
-} from '@/constants/product'
+import { HERO_SHOT } from '@/constants/product'
+import { buildAggregateOffer, productImages } from '@/lib/product-schema'
 
 const PAGE_URL = SITE_URL
 const SITE_NAME = 'SMARTWHIP UK'
@@ -137,51 +133,16 @@ const buildProductJsonLd = (whatsappUrl: string, telegramUrl: string) => ({
       sku: 'SW-640G',
       mpn: 'SW640',
       category: 'Cream Chargers / N₂O Cylinders',
-      audience: {
-        '@type': 'Audience',
-        geographicArea: {
-          '@type': 'Country',
-          name: 'United Kingdom',
-        },
-      },
-      // Google rejects an Offer that names a currency but no amount, and a
-      // rejected offer disqualifies the whole Product rich result. The product
-      // sells in two forms, so this is an AggregateOffer spanning both, with a
-      // concrete Offer (carrying its own price) for each.
-      image: [
-        `${PAGE_URL}${HERO_SHOT.src}`,
-        ...BUY_OPTIONS.map((o) => `${PAGE_URL}${o.image.src}`),
-      ],
-      offers: {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'GBP',
-        lowPrice: PRICE_SINGLE.replace('£', ''),
-        highPrice: PRICE_CASE.replace('£', ''),
-        offerCount: BUY_OPTIONS.length,
-        availability: 'https://schema.org/InStock',
-        seller: { '@id': `${PAGE_URL}/#organization` },
-        areaServed: {
-          '@type': 'Country',
-          name: 'United Kingdom',
-        },
-        offers: BUY_OPTIONS.map((opt) => ({
-          '@type': 'Offer',
-          name: opt.title,
-          price: opt.price.replace('£', ''),
-          priceCurrency: 'GBP',
-          availability: 'https://schema.org/InStock',
-          itemCondition: 'https://schema.org/NewCondition',
-          image: `${PAGE_URL}${opt.image.src}`,
-          sku: opt.id === 'case' ? 'SW-640G-X6' : 'SW-640G',
-          seller: { '@id': `${PAGE_URL}/#organization` },
-          deliveryLeadTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 15,
-            maxValue: 30,
-            unitCode: 'MIN',
-          },
-        })),
-      },
+      // `audience` previously held an Audience with a geographicArea, which
+      // Search Console rejected as "Invalid object type for field audience" --
+      // for Product, Google expects a PeopleAudience (age/gender targeting).
+      // The geographic targeting it was trying to express is already carried
+      // by areaServed and eligibleRegion on each Offer, so it is dropped.
+      image: productImages(HERO_SHOT.src),
+      offers: buildAggregateOffer({
+        sellerId: `${PAGE_URL}/#organization`,
+        url: PAGE_URL,
+      }),
     },
     {
       '@type': 'Service',
