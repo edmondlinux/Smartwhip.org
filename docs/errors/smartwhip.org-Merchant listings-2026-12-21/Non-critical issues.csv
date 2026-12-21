@@ -1,0 +1,4 @@
+Issue,Validation,Items
+"Missing field ""hasMerchantReturnPolicy"" (in ""offers"")",Not Started,1
+"Missing field ""shippingDetails"" (in ""offers"")",Not Started,1
+"Invalid object type for field ""audience""",Not Started,1

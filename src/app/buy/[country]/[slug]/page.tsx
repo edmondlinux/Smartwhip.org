@@ -37,6 +37,7 @@ import {
   PRICE_CASE,
   CASE_SIZE,
 } from '@/constants/product'
+import { buildAggregateOffer, productImages } from '@/lib/product-schema'
 import { getTownCopy, getTownFeatures, getFaqOpener } from '@/content/town-copy'
 
 export const dynamicParams = true
@@ -262,6 +263,14 @@ function getTownFAQs(town: TownWithCountry) {
       a: `A single 640g SmartWhip cylinder is ${PRICE_SINGLE} delivered in ${town.name}. A case of ${CASE_SIZE} cylinders is ${PRICE_CASE}, which works out cheaper per cylinder and is what most regular and trade customers order. There is no minimum order and no delivery surcharge within our ${town.name} coverage area.`,
     },
     {
+      q: `What if my SmartWhip arrives faulty in ${town.name}?`,
+      a: `Tell us within 14 days and we will send a replacement free of charge. You do not need to send the original cylinder back to us and there is no return postage to pay — just message us on WhatsApp or Telegram and we will sort it.`,
+    },
+    {
+      q: `Do you charge for delivery in ${town.name}?`,
+      a: `No. ${PRICE_SINGLE} per cylinder and ${PRICE_CASE} for a case of ${CASE_SIZE} are the delivered prices in ${town.name}. There is no delivery charge, no minimum order and no small-order surcharge inside our coverage area.`,
+    },
+    {
       q: `Is the SmartWhip sold in ${town.name} genuine?`,
       a: `Yes. We stock sealed, boxed SmartWhip cylinders carrying the UN 1070 nitrous oxide transport labelling, and we do not substitute other brands. What is pictured on this page is what arrives in ${town.name}.`,
     },
@@ -291,38 +300,12 @@ function buildTownJsonLd(
         mpn: 'SW640',
         category: 'Cream Chargers / N₂O Cylinders',
         brand: { '@type': 'Brand', name: 'SmartWhip' },
-        image: [
-          `${SITE_URL}${HERO_SHOT.src}`,
-          ...BUY_OPTIONS.map((o) => `${SITE_URL}${o.image.src}`),
-        ],
-        offers: {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'GBP',
-          lowPrice: PRICE_SINGLE.replace('£', ''),
-          highPrice: PRICE_CASE.replace('£', ''),
-          offerCount: BUY_OPTIONS.length,
-          availability: 'https://schema.org/InStock',
-          seller: { '@id': `${pageUrl}/#localbusiness` },
-          areaServed: { '@type': 'City', name: town.name },
-          offers: BUY_OPTIONS.map((opt) => ({
-            '@type': 'Offer',
-            name: opt.title,
-            price: opt.price.replace('£', ''),
-            priceCurrency: 'GBP',
-            availability: 'https://schema.org/InStock',
-            itemCondition: 'https://schema.org/NewCondition',
-            image: `${SITE_URL}${opt.image.src}`,
-            sku: opt.id === 'case' ? 'SW-640G-X6' : 'SW-640G',
-            seller: { '@id': `${pageUrl}/#localbusiness` },
-            areaServed: { '@type': 'City', name: town.name },
-            deliveryLeadTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 15,
-              maxValue: 30,
-              unitCode: 'MIN',
-            },
-          })),
-        },
+        image: productImages(HERO_SHOT.src),
+        offers: buildAggregateOffer({
+          sellerId: `${pageUrl}/#localbusiness`,
+          url: pageUrl,
+          cityName: town.name,
+        }),
       },
       {
         '@type': 'LocalBusiness',
@@ -341,37 +324,13 @@ function buildTownJsonLd(
             },
           },
         ],
-        image: [
-          `${SITE_URL}${HERO_SHOT.src}`,
-          ...BUY_OPTIONS.map((o) => `${SITE_URL}${o.image.src}`),
-        ],
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: `SmartWhip 640g cream chargers delivered in ${town.name}`,
-          // The catalogue previously declared a currency but no price and no
-          // image, which makes it ineligible for any product rich result.
-          itemListElement: BUY_OPTIONS.map((opt) => ({
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Product',
-              name: opt.title,
-              description: opt.blurb,
-              sku: opt.id === 'case' ? 'SW-640G-X6' : 'SW-640G',
-              image: `${SITE_URL}${opt.image.src}`,
-              brand: { '@type': 'Brand', name: 'SmartWhip' },
-            },
-            price: opt.price.replace('£', ''),
-            priceCurrency: 'GBP',
-            availability: 'https://schema.org/InStock',
-            areaServed: { '@type': 'City', name: town.name },
-            deliveryLeadTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 15,
-              maxValue: 30,
-              unitCode: 'MIN',
-            },
-          })),
-        },
+        image: productImages(HERO_SHOT.src),
+        // hasOfferCatalog removed. Its itemOffered entries were bare Products
+        // with no offers/review/aggregateRating, which is exactly what Search
+        // Console reported as "Either offers, review, or aggregateRating
+        // should be specified" x2 -- one per buy option. The catalogue only
+        // duplicated what the top-level Product above already states, so it was
+        // pure extra surface for validation errors.
         availableChannel: [
           {
             '@type': 'ServiceChannel',
@@ -744,6 +703,54 @@ export default async function TownPage({ params }: Props) {
                   </Grid>
                 ))}
               </Grid>
+
+              {/* Delivery + replacement terms. Google expects the
+                  hasMerchantReturnPolicy and shippingDetails it reads from the
+                  structured data to be visible on the page too. */}
+              <Box
+                sx={{
+                  mt: 3,
+                  p: 2.5,
+                  borderRadius: 3,
+                  backgroundColor: 'rgba(8,122,231,0.06)',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                }}
+              >
+                <Grid container spacing={2}>
+                  {[
+                    {
+                      t: 'Delivery included',
+                      d: `${PRICE_SINGLE} and ${PRICE_CASE} are delivered prices in ${town.name} — no delivery charge and no minimum order.`,
+                    },
+                    {
+                      t: 'Faulty cylinder? We replace it',
+                      d: 'If anything arrives faulty, tell us within 14 days and we send a replacement free of charge.',
+                    },
+                    {
+                      t: 'Nothing to send back',
+                      d: 'You keep the original cylinder. There is no return to arrange and no return postage to pay.',
+                    },
+                  ].map((item) => (
+                    <Grid size={{ xs: 12, sm: 4 }} key={item.t}>
+                      <Typography
+                        sx={{ fontWeight: 700, fontSize: 14, mb: 0.5 }}
+                      >
+                        {item.t}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: 13.5,
+                          color: 'text.secondary',
+                          lineHeight: 1.65,
+                        }}
+                      >
+                        {item.d}
+                      </Typography>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Box>
 
               {/* Specs */}
               <Box sx={{ mt: 4 }}>

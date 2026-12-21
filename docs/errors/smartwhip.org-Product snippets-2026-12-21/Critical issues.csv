@@ -1,0 +1,3 @@
+Issue,Validation,Items
+"Either ""offers"", ""review"", or ""aggregateRating"" should be specified",Not Started,2
+"Either ""price"" or ""priceSpecification.price"" should be specified (in ""offers"")",Not Started,1

@@ -8,6 +8,7 @@ import LocationIcon from '@/assets/icons/tdesign--location.svg'
 import ChatIcon from '@/assets/icons/ci--chat-conversation.svg'
 import SendIcon from '@/assets/icons/picon--send.svg'
 import WorkIcon from '@/assets/icons/material-symbols--work-outline.svg'
+import ShieldIcon from '@/assets/icons/hugeicons--shield-01.svg'
 
 export const services: IService[] = [
   {
@@ -57,5 +58,16 @@ export const services: IService[] = [
     description:
       'Looking to order larger quantities? Contact us for wholesale pricing and trade account options tailored to your needs.',
     svgIcon: WorkIcon,
+  },
+  {
+    // States the replacement policy that the Product structured data declares
+    // via hasMerchantReturnPolicy -- Google expects it to be visible on the
+    // page, not only in the JSON-LD.
+    id: 7,
+    title: 'Free Replacement Guarantee',
+    slug: 'replacement',
+    description:
+      'If a cylinder arrives faulty, tell us within 14 days and we send a replacement free of charge. You keep the original — nothing to send back, no return postage.',
+    svgIcon: ShieldIcon,
   },
 ]
